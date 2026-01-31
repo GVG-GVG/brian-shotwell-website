@@ -274,6 +274,84 @@
             color: var(--accent-tertiary);
         }
 
+        .about-left {
+            position: sticky;
+            top: 120px;
+        }
+
+        .about-left h2 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .identity-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .identity-badge {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .identity-badge:nth-child(2) {
+            border-left-color: var(--accent-tertiary);
+        }
+
+        .identity-badge:nth-child(3) {
+            border-left-color: var(--accent-secondary);
+        }
+
+        .identity-badge:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(4px);
+        }
+
+        .identity-badge svg {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .identity-badge:nth-child(1) svg {
+            color: var(--accent);
+        }
+
+        .identity-badge:nth-child(2) svg {
+            color: var(--accent-tertiary);
+        }
+
+        .identity-badge:nth-child(3) svg {
+            color: var(--accent-secondary);
+        }
+
+        .identity-badge .badge-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .identity-badge .badge-title {
+            font-weight: 500;
+            font-size: 1rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .identity-badge .badge-subtitle {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
         .about-stats {
             display: flex;
             gap: 48px;
@@ -425,6 +503,135 @@
             margin-bottom: 32px;
         }
 
+        /* Testimonials */
+        #testimonials {
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 12px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-source {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-source .stars {
+            color: var(--accent-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-source .source-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .testimonial-source .source-info strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background: var(--gradient-cool);
+            padding: 64px 0;
+            margin-top: 80px;
+        }
+
+        .newsletter-content {
+            max-width: 560px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-content h3 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .newsletter-content p {
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 28px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input[type="email"] {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .newsletter-form input[type="email"]:focus {
+            outline: 2px solid var(--accent-tertiary);
+            outline-offset: 2px;
+        }
+
+        .newsletter-form button {
+            padding: 14px 24px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent-hover);
+        }
+
+        @media (max-width: 500px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
         /* Connect */
         #connect {
             background: linear-gradient(180deg, var(--bg-secondary) 0%, #fdf6f3 100%);
@@ -530,6 +737,27 @@
                 gap: 48px;
             }
 
+            .about-left {
+                position: static;
+                text-align: center;
+            }
+
+            .about-left h2 {
+                margin-bottom: 24px;
+            }
+
+            .identity-badges {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .identity-badge {
+                flex: 1 1 auto;
+                min-width: 200px;
+                max-width: 280px;
+            }
+
             .hero-text h1 {
                 font-size: 2.4rem;
             }
@@ -602,8 +830,42 @@
     <section id="about">
         <div class="container">
             <div class="about-content">
-                <div>
-                    <h2 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 2rem; font-weight: 400; margin-bottom: 32px; color: white;">About Brian</h2>
+                <div class="about-left">
+                    <h2>About Brian</h2>
+                    <div class="identity-badges">
+                        <div class="identity-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L4 7v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V7l-8-5z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                            <div class="badge-text">
+                                <span class="badge-title">US Army Veteran</span>
+                                <span class="badge-subtitle">Military Police</span>
+                            </div>
+                        </div>
+                        <div class="identity-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                <path d="M2 2l7.586 7.586"/>
+                                <circle cx="11" cy="11" r="2"/>
+                            </svg>
+                            <div class="badge-text">
+                                <span class="badge-title">Best-Selling Author</span>
+                                <span class="badge-subtitle">4 Books & Counting</span>
+                            </div>
+                        </div>
+                        <div class="identity-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9,22 9,12 15,12 15,22"/>
+                            </svg>
+                            <div class="badge-text">
+                                <span class="badge-title">Stay-at-Home Dad</span>
+                                <span class="badge-subtitle">Homeschooling 2 Daughters</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="about-text">
                     <p>Through my time in the military and the years after, I've learned that my biggest gift is my ability to listen and ask the right questions at the right time. I believe that everyone's voice deserves to be heard and that voice can help others walking the same path.</p>
@@ -703,6 +965,49 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Readers Say</h2>
+                <p>Real reviews from real readers who get it.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <blockquote>Absolutely hilarious. If you've ever served, you'll recognize every single one of these stories. Finally someone telling the truth about military life.</blockquote>
+                    <div class="testimonial-source">
+                        <span class="stars">★★★★★</span>
+                        <span class="source-info"><strong>Verified Reader</strong> on Not Special</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>This book gave me permission to stop chasing someone else's version of success. Funny, honest, and surprisingly deep. The Lounge Lord lifestyle is real.</blockquote>
+                    <div class="testimonial-source">
+                        <span class="stars">★★★★★</span>
+                        <span class="source-info"><strong>Amazon Review</strong> on Lounge Lord</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>I laughed out loud on the train reading this. My wife thought I was losing it. Worth every weird look I got.</blockquote>
+                    <div class="testimonial-source">
+                        <span class="stars">★★★★★</span>
+                        <span class="source-info"><strong>Verified Reader</strong> on Still Not Special</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-section">
+                <div class="newsletter-content">
+                    <h3>Get New Release Updates</h3>
+                    <p>No spam. Just a heads up when there's a new book or something worth reading.</p>
+                    <form class="newsletter-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
                 </div>
             </div>
         </div>
