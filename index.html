@@ -564,6 +564,73 @@
             font-weight: 500;
         }
 
+        /* Shop/Merch */
+        #shop {
+            background: var(--bg-primary);
+        }
+
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .merch-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .merch-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .merch-image {
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-muted);
+        }
+
+        .merch-info {
+            padding: 16px;
+        }
+
+        .merch-info h4 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .merch-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .shop-cta {
+            text-align: center;
+        }
+
+        .shop-cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .shop-cta .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
         /* Newsletter */
         .newsletter-section {
             background: var(--gradient-cool);
@@ -803,6 +870,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#books">Books</a></li>
+                <li><a href="#shop">Shop</a></li>
                 <li><a href="#connect">Connect</a></li>
             </ul>
         </div>
@@ -966,6 +1034,55 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop</h2>
+                <p>Rep the Lounge Lord lifestyle. All merch ships directly to you.</p>
+            </div>
+            <div class="merch-grid">
+                <div class="merch-item">
+                    <div class="merch-image">👕</div>
+                    <div class="merch-info">
+                        <h4>Lounge Lord Tee</h4>
+                        <p>From $24.99</p>
+                    </div>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-image">🧢</div>
+                    <div class="merch-info">
+                        <h4>Not Special Dad Hat</h4>
+                        <p>From $22.99</p>
+                    </div>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-image">☕</div>
+                    <div class="merch-info">
+                        <h4>Coffee Mug</h4>
+                        <p>From $14.99</p>
+                    </div>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-image">🎨</div>
+                    <div class="merch-info">
+                        <h4>Sticker Pack</h4>
+                        <p>From $8.99</p>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-cta">
+                <a href="https://brian-shotwell.creator-spring.com" target="_blank" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    Browse Full Store
+                </a>
             </div>
         </div>
     </section>
