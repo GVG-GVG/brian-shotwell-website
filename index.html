@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brian Shotwell | Author</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #3d3d3d;
+            --text-muted: #5a5a5a;
+            --text-light: #ffffff;
+            --bg-primary: #faf9f7;
+            --bg-secondary: #f0eeeb;
+            --bg-dark: #1e2a38;
+            --accent: #c45a3b;
+            --accent-hover: #a94a2e;
+            --accent-secondary: #2d6a7a;
+            --accent-tertiary: #d4a84b;
+            --border: #e0ddd8;
+            --gradient-warm: linear-gradient(135deg, #c45a3b 0%, #d4a84b 100%);
+            --gradient-cool: linear-gradient(135deg, #1e2a38 0%, #2d6a7a 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 249, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(165deg, #faf9f7 0%, #faf9f7 50%, #fdf6f3 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45%;
+            height: 100%;
+            background: var(--gradient-cool);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            opacity: 0.08;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .hero-text .tagline {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 460px;
+        }
+
+        .hero-text .credentials {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img,
+        .author-photo {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 24px 48px rgba(30, 42, 56, 0.2);
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-warm);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* About */
+        #about {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        #about h2 {
+            color: var(--text-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .about-text p:first-of-type::first-letter {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 3.5rem;
+            float: left;
+            line-height: 1;
+            margin-right: 12px;
+            margin-top: 4px;
+            color: var(--accent-tertiary);
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stat h4 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .stat p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 4px;
+        }
+
+        /* Books */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .book-cover {
+            aspect-ratio: 2/3;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover .book-cover img {
+            transform: scale(1.03);
+        }
+
+        .book-cover-placeholder {
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .book-cover-placeholder .title {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .book-info {
+            padding: 28px;
+        }
+
+        .book-info h3 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .book-info .author-name {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .book-info .description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .book-info .rating {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .book-info .rating span {
+            color: var(--accent-tertiary);
+        }
+
+        .book-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .book-links a {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .book-links a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .pen-name-note {
+            text-align: center;
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 3px solid var(--accent-secondary);
+        }
+
+        .pen-name-note h3 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: var(--accent-secondary);
+        }
+
+        .pen-name-note p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Connect */
+        #connect {
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, #fdf6f3 100%);
+            position: relative;
+        }
+
+        #connect::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-warm);
+        }
+
+        .connect-content {
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(196, 90, 59, 0.25);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        footer .footer-tagline {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--accent-tertiary);
+            margin-bottom: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                text-align: center;
+            }
+
+            .hero-text .tagline {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image-placeholder {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Brian Shotwell</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#connect">Connect</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="credentials">US Army Veteran &bull; Author &bull; Stay-at-Home Dad</p>
+                    <h1>Stories worth telling. Life worth living.</h1>
+                    <p class="tagline">Best-selling author of military humor and lifestyle books. Founder of The Hive Veteran Stories. Writing about the absurd, the authentic, and everything in between.</p>
+                    <div class="cta-group">
+                        <a href="#books" class="btn btn-primary">Explore Books</a>
+                        <a href="#connect" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://m.media-amazon.com/images/S/amzn-author-media-prod/19k6pa9denfsjlsejggbjsa002._SY600_.jpg" alt="Brian Shotwell" class="author-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <div>
+                    <h2 style="font-family: 'Libre Baskerville', Georgia, serif; font-size: 2rem; font-weight: 400; margin-bottom: 32px; color: white;">About Brian</h2>
+                </div>
+                <div class="about-text">
+                    <p>Through my time in the military and the years after, I've learned that my biggest gift is my ability to listen and ask the right questions at the right time. I believe that everyone's voice deserves to be heard and that voice can help others walking the same path.</p>
+                    <p>I served as a military policeman in the US Army. Not the high-octane special forces stuff you see in movies&mdash;the real, everyday, often ridiculous side of military life. Those stories became my first books.</p>
+                    <p>Now I'm a stay-at-home dad to two daughters, homeschooling them and finding writing inspiration in the most unexpected places (sometimes while playing Barbies). I founded The Hive Veteran Stories to give fellow veterans a platform to share their own experiences.</p>
+                    <p>I write because the best stories are the ones that feel true. The ones that make you laugh, nod in recognition, or rethink what success actually means.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h4>4</h4>
+                            <p>Published Books</p>
+                        </div>
+                        <div class="stat">
+                            <h4>2</h4>
+                            <p>Pen Names</p>
+                        </div>
+                        <div class="stat">
+                            <h4>1</h4>
+                            <p>Mission: Authenticity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="books">
+        <div class="container">
+            <div class="section-header">
+                <h2>Books</h2>
+                <p>From military humor to lifestyle philosophy to fiction&mdash;stories that question the script we're handed.</p>
+            </div>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://m.media-amazon.com/images/I/81eM6+ingaL._SY522_.jpg" alt="Lounge Lord book cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>Lounge Lord: How to Escape the Grind, Find Joy at Home, and Redefine Success on Your Own Terms</h3>
+                        <p class="author-name">Brian Shotwell</p>
+                        <p class="description">A playful, rebellious guide to breaking free from the hustle. Throw the tie away. Put your robe on. It's time to become a Lounge Lord.</p>
+                        <div class="book-links">
+                            <a href="https://www.amazon.com/Lounge-Lord-Escape-Redefine-Success-ebook/dp/B0G2TMFBRC" target="_blank">Kindle</a>
+                            <a href="https://www.amazon.com/Lounge-Lord-Escape-Redefine-Success-ebook/dp/B0G2TMFBRC" target="_blank">Paperback</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://m.media-amazon.com/images/I/71XJQ6DrCpL._SY522_.jpg" alt="Still Not Special book cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>Still Not Special: Even More Special Stories from a Non Special Forces Military</h3>
+                        <p class="author-name">Brian Shotwell</p>
+                        <p class="description">Behind the ranks: unfiltered and hilarious tales from the sham squad that show the real side of military life.</p>
+                        <p class="rating"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0</p>
+                        <div class="book-links">
+                            <a href="https://www.amazon.com/Still-Not-Special-Stories-Military-ebook/dp/B0DDK623DB" target="_blank">Kindle</a>
+                            <a href="https://www.amazon.com/Still-Not-Special-Stories-Military-ebook/dp/B0DDK623DB" target="_blank">Paperback</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://m.media-amazon.com/images/I/71ZWlS6+Z+L._SY522_.jpg" alt="Not Special book cover">
+                    </div>
+                    <div class="book-info">
+                        <h3>Not Special: Special Stories from a Non Special Forces Military</h3>
+                        <p class="author-name">Brian Shotwell</p>
+                        <p class="description">A super-funny insider look at what military life really looks like. The crazy stories that happen behind the scenes.</p>
+                        <p class="rating"><span>&#9733;&#9733;&#9733;&#9733;</span> 4.6</p>
+                        <div class="book-links">
+                            <a href="https://www.amazon.com/Not-Special-Stories-Forces-Military-ebook/dp/B0CG4H8TLF" target="_blank">Kindle</a>
+                            <a href="https://www.amazon.com/Not-Special-Stories-Forces-Military-ebook/dp/B0CG4H8TLF" target="_blank">Paperback</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pen-name-note">
+                <h3>Writing as Christopher Brookshear</h3>
+                <p>Fiction and imaginative stories under a different name.</p>
+                <div class="books-grid" style="max-width: 400px; margin: 0 auto;">
+                    <div class="book-card">
+                        <div class="book-cover">
+                            <img src="https://m.media-amazon.com/images/I/71Y6y0GwiHL._SY522_.jpg" alt="Seek: A Time Traveler's Journal book cover">
+                        </div>
+                        <div class="book-info">
+                            <h3>Seek: A Time Traveler's Journal</h3>
+                            <p class="author-name">Christopher Brookshear</p>
+                            <p class="description">Brandon "Brick" Cox has found the most powerful compound known to man. What he didn't know was where it would take him.</p>
+                            <p class="rating"><span>&#9733;&#9733;&#9733;&#9733;</span> 4.6</p>
+                            <div class="book-links">
+                                <a href="https://www.amazon.com/Seek-Travelers-Journal-Christopher-Brookshear-ebook/dp/B0DVS3XW2C" target="_blank">Kindle</a>
+                                <a href="https://www.amazon.com/Seek-Travelers-Journal-Christopher-Brookshear-ebook/dp/B0DVS3XW2C" target="_blank">Paperback</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="connect">
+        <div class="container">
+            <div class="connect-content">
+                <div class="section-header">
+                    <h2>Connect</h2>
+                    <p>Find me online or reach out. I believe everyone's voice deserves to be heard.</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/shotwellwritesstuff" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.linkedin.com/in/brian-shotwell-161338182" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://www.amazon.com/stores/Brian-Shotwell/author/B0CG6N7RR1" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        Amazon Author Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-tagline">"The real power move isn't doing more. It's doing what matters."</p>
+            <p>&copy; 2026 Brian Shotwell. Richardson, Texas.</p>
+        </div>
+    </footer>
+</body>
+</html>
